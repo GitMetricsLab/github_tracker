@@ -33,7 +33,8 @@ export default function ActivityFeed({ username }: { username: string }) {
         const res = await fetch(
           `https://api.github.com/users/${username}/events`
         );
-        const data = await res.json();
+        if (!res.ok) throw new Error("Request failed");
+const data = await res.json();
 
         setEvents(data);
         setLoading(false);

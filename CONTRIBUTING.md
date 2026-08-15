@@ -1,130 +1,377 @@
-# 🌟 Contributing to GitHub Tracker
+# Contributing to GitHub Tracker
 
-Thank you for showing interest in **GitHub Tracker**! 🚀  
-Whether you're here to fix a bug, propose an enhancement, or add a new feature, we’re thrilled to welcome you aboard. Let’s build something awesome together!
+Thank you for your interest in contributing to GitHub Tracker.
 
-<br>
+This guide explains how to set up the project, understand the repository structure, make changes, run checks, and submit a pull request.
 
-## 🧑‍⚖️ Code of Conduct
+---
 
-Please make sure to read and adhere to our [Code of Conduct](https://github.com/GitMetricsLab/github_tracker/CODE_OF_CONDUCT.md) before contributing. We aim to foster a respectful and inclusive environment for everyone.
+## Before You Start
 
-<br>
+Before contributing, please:
 
-## 🛠 Project Structure
+1. Read this guide.
+2. Read the project's Code of Conduct.
+3. Check existing issues and pull requests to avoid duplicate work.
+4. If the change is significant, discuss the proposed approach in an issue before implementation.
+
+---
+
+## Development Prerequisites
+
+Install the following tools:
+
+* Git
+* Node.js 20 or later
+* npm
+* MongoDB
+* Docker Desktop (optional)
+
+Verify your installation:
 
 ```bash
-github_tracker/
-├── backend/                  # Node.js + Express backend
-│   ├── routes/               # API routes
-│   ├── controllers/          # Logic handlers
-│   └── index.js              # Entry point for server
-│
-├── frontend/                 # React + Vite frontend
-│   ├── components/           # Reusable UI components
-│   ├── pages/                # Main pages/routes
-│   └── main.jsx              # Root file
-│
-├── public/                   # Static assets like images
-│
-├── .gitignore
-├── README.md
-├── package.json
-├── tailwind.config.js
-└── CONTRIBUTING.md
+node --version
+npm --version
+git --version
 ```
 
 ---
 
-## 🤝 How to Contribute
+## Repository Structure
 
-### 🧭 First-Time Contribution Steps
+```text
+github_tracker/
+├── .github/                # GitHub workflows and repository configuration
+├── backend/                # Node.js + Express backend
+├── public/                 # Static frontend assets
+├── spec/                   # Backend unit/integration tests
+├── src/                    # React frontend source code
+├── .gitignore              # Git ignored files
+├── CODE_OF_CONDUCT.md      # Community guidelines
+├── CONTRIBUTING.md         # Contribution documentation
+├── docker-compose.yml      # Docker service configuration
+├── Dockerfile.dev          # Frontend development image
+├── Dockerfile.prod         # Frontend production image
+├── package.json            # Project scripts and dependencies
+├── tailwind.config.js      # Tailwind CSS configuration
+└── vite.config.ts          # Vite configuration
+```
 
-1. **Fork the Repository** 🍴  
-   Click "Fork" to create your own copy under your GitHub account.
-
-2. **Clone Your Fork** 📥  
-   ```bash
-   git clone https://github.com/<your-username>/github_tracker.git
-   ```
-
-3. **Navigate to the Project Folder** 📁  
-   ```bash
-   cd github_tracker
-   ```
-
-4. **Create a New Branch** 🌿  
-   ```bash
-   git checkout -b your-feature-name
-   ```
-
-5. **Make Your Changes** ✍  
-   After modifying files, stage and commit:
-
-   ```bash
-   git add .
-   git commit -m "✨ Added [feature/fix]: your message"
-   ```
-
-6. **Push Your Branch to GitHub** 🚀  
-   ```bash
-   git push origin your-feature-name
-   ```
-
-7. **Open a Pull Request** 🔁  
-   Go to the original repo and click **Compare & pull request**.
-   
----
-
-## 🚦 Pull Request Guidelines
-
-### **Split Big Changes into Multiple Commits**
-- When making large or complex changes, break them into smaller, logical commits. 
-- Each commit should represent a single purpose or unit of change (e.g. refactoring, adding a feature, fixing a bug).
----
-- ✅ Ensure your code builds and runs without errors.
-- 🧪 Include tests where applicable.
-- 💬 Add comments if the logic is non-trivial.
-- 📸 Attach screenshots for UI-related changes.
-- 🔖 Use meaningful commit messages and titles.
+The repository separates the frontend and backend into different directories while keeping the frontend tooling at the project root.
 
 ---
 
-## 🐞 Reporting Issues
+## Setting Up the Project
 
-If you discover a bug or have a suggestion:
+### 1. Fork the repository
 
-➡️ [Open an Issue](https://github.com/GitMetricsLab/github_tracker/issues/new/choose)
+Create your own fork of the repository on GitHub.
 
-Please include:
+### 2. Clone your fork
 
-- **Steps to Reproduce**
-- **Expected vs. Actual Behavior**
-- **Screenshots/Logs (if any)**
+```bash
+git clone <your-fork-url> github_tracker
+cd github_tracker
+```
+
+### 3. Install root dependencies
+
+```bash
+npm install
+```
+
+### 4. Install backend dependencies
+
+```bash
+cd backend
+npm install
+cd ..
+```
+
+### 5. Configure environment variables
+
+The Docker configuration expects environment files at:
+
+- `.env`
+- `backend/.env`
+
+Create these files locally when running the application or Docker workflow.
+
+Do not commit environment files containing secrets, credentials, or API keys.
 
 ---
 
-## 🧠 Good Coding Practices
 
-1. **Consistent Style**  
-   Stick to the project's linting and formatting conventions (e.g., ESLint, Prettier, Tailwind classes).
+## Creating a Branch
 
-2. **Meaningful Naming**  
-   Use self-explanatory names for variables and functions.
+Do not work directly on the main branch.
 
-3. **Avoid Duplication**  
-   Keep your code DRY (Don't Repeat Yourself).
+Create a descriptive branch:
 
-4. **Testing**  
-   Add unit or integration tests for any new logic.
+```bash
+git checkout -b feature/short-description
+```
 
-5. **Review Others’ PRs**  
-   Help others by reviewing their PRs too!
+Examples:
+
+```bash
+git checkout -b feature/user-dashboard
+git checkout -b fix/login-validation
+git checkout -b docs/setup-guide
+```
+
+Keep the branch focused on one feature, fix, or documentation improvement.
 
 ---
 
-## 🙌 Thank You!
+## Development Workflow
 
-We’re so glad you’re here. Your time and effort are deeply appreciated. Feel free to reach out via Issues or Discussions if you need any help.
+### Frontend
 
-**Happy Coding!** 💻🚀  
+The frontend is located under:
+
+```text
+src/
+```
+
+Run the Vite development server from the project root:
+
+```bash
+npm run dev
+```
+
+The development server uses port `5173`.
+
+### Backend
+
+The backend is located under:
+
+```text
+backend/
+```
+
+Install backend dependencies:
+
+```bash
+cd backend
+npm install
+```
+
+cd backend
+npm install
+npm start
+
+The backend Docker configuration exposes port `5000`.
+
+### Docker Development
+
+The complete development environment can be started from the project root:
+
+```bash
+npm run docker:dev
+```
+
+or:
+
+```bash
+docker compose --profile dev up --build
+```
+
+This starts the frontend and backend services together.
+
+---
+
+## Making Changes
+
+When implementing a change:
+
+1. Understand the existing code before modifying it.
+2. Keep changes focused.
+3. Follow the existing project structure.
+4. Avoid unrelated refactoring.
+5. Reuse existing components and utilities where possible.
+6. Update documentation when behaviour or setup instructions change.
+7. Add or update tests for new functionality where applicable.
+
+---
+
+## Testing and Validation
+
+Before opening a pull request, run the appropriate checks.
+
+### Backend tests
+
+```bash
+npm run test:backend
+```
+
+### Frontend tests
+
+```bash
+npm test -- --run
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+### Production build
+
+```bash
+npm run build
+```
+
+If your change affects multiple areas, run all applicable checks.
+
+---
+
+## Commit Guidelines
+
+Write clear and descriptive commit messages.
+
+Good examples:
+
+```text
+feat: add repository activity filter
+fix: resolve authentication validation issue
+docs: improve local setup instructions
+test: add authentication integration tests
+refactor: simplify user activity service
+```
+
+Avoid unclear messages such as:
+
+```text
+update
+changes
+fix
+new code
+```
+
+Keep commits focused so that each commit represents a logical change.
+
+---
+
+## Pull Request Process
+
+Before creating a pull request:
+
+* Make sure your branch is up to date.
+* Run relevant tests.
+* Run linting where applicable.
+* Verify that the application builds successfully.
+* Review your own changes.
+* Remove debugging code and unnecessary files.
+* Update documentation if required.
+
+Then push your branch:
+
+```bash
+git add .
+git commit -m "docs: improve contributor onboarding"
+git push origin feature/short-description
+```
+
+Open a pull request against the the main branch.
+
+---
+
+## Pull Request Description
+
+A useful pull request should explain:
+
+### What changed?
+
+Briefly describe the implementation.
+
+### Why was it changed?
+
+Explain the issue or problem being addressed.
+
+### How was it tested?
+
+Mention the commands or tests used.
+
+For UI changes, include screenshots when appropriate.
+
+---
+
+## Reporting Issues
+
+When reporting a bug, include:
+
+* A clear description of the problem
+* Steps to reproduce
+* Expected behaviour
+* Actual behaviour
+* Relevant error messages or logs
+* Screenshots when useful
+* Environment information when relevant
+
+For feature requests, explain:
+
+* The problem being solved
+* The proposed behaviour
+* Why the feature would be useful
+
+---
+
+## Documentation Contributions
+
+Documentation improvements are welcome.
+
+When updating documentation:
+
+* Use clear headings.
+* Keep instructions in the order a new contributor would follow them.
+* Use fenced code blocks for commands.
+* Keep terminology consistent.
+* Avoid unnecessary duplication.
+* Verify commands before documenting them.
+* Update related documentation when setup or workflow changes.
+
+---
+
+## Code Quality Guidelines
+
+### Naming
+
+Use descriptive names for variables, functions, components, and files.
+
+### Reusability
+
+Prefer reusable components and utilities over duplicated logic.
+
+### Comments
+
+Add comments when they explain non-obvious logic. Avoid comments that simply repeat what the code already says.
+
+### Testing
+
+New functionality should include appropriate tests where practical.
+
+### Security
+
+Do not commit credentials, API keys, tokens, passwords, or other sensitive configuration.
+
+---
+
+## Getting Help
+
+If you are unsure about an implementation:
+
+1. Check the README.
+2. Check this contributing guide.
+3. Review existing code and tests.
+4. Search existing issues and pull requests.
+5. Open an issue or discussion when further clarification is needed.
+
+---
+
+## Code of Conduct
+
+Please follow the project's Code of Conduct when participating in the repository.
+
+Thank you for contributing to GitHub Tracker!
